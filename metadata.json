@@ -1,6 +1,6 @@
 {
-  "name": "Neon Beats & Bites",
-  "description": "A retro-futuristic music player and snake game combined with a dark neon aesthetic.",
-  "requestFramePermissions": [],
+  "name": "QuestAcademy",
+  "description": "A story-driven, gamified learning app: pick a course, journey through exam domains as chapters of a quest, battle bosses with medium/advanced/gotcha questions (MCQ, multi-select, matching, ordering), and get explain-like-I'm-10 coaching on every gap. Tracks progress, real play time, resumes exactly where you stopped, and reminds you when a quest is unfinished.",
+  "requestFramePermissions": ["notifications"],
   "majorCapabilities": []
 }
