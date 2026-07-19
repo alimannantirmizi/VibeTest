@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { Course, CourseProgress } from './types';
 import { awsSaaCourse } from './data/awsSaa';
+import { claudeArchitectCourse } from './data/claudeArchitect';
+import { az900Course } from './data/az900';
+import { gcpDigitalLeaderCourse } from './data/gcpDigitalLeader';
 import { newProgress, percentComplete } from './lib/progress';
 import {
   deleteGeneratedCourse,
@@ -27,7 +30,10 @@ export default function App() {
   const [activeCourse, setActiveCourse] = useState<Course | null>(null);
   const [progress, setProgressState] = useState<CourseProgress | null>(null);
 
-  const courses = useMemo(() => [awsSaaCourse, ...generatedCourses], [generatedCourses]);
+  const courses = useMemo(
+    () => [awsSaaCourse, claudeArchitectCourse, az900Course, gcpDigitalLeaderCourse, ...generatedCourses],
+    [generatedCourses],
+  );
 
   // Persist progress on every change and keep the saved-games list fresh.
   useEffect(() => {
