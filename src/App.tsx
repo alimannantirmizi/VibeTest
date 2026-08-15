@@ -16,6 +16,7 @@ import {
 import { cancelAwayReminder, scheduleAwayReminder } from './lib/reminders';
 import { generateCourse } from './lib/gemini';
 import { usePlayTime } from './hooks/usePlayTime';
+import { AmbientBackground } from './components/AmbientBackground';
 import { HomeScreen } from './screens/HomeScreen';
 import { CourseMapScreen } from './screens/CourseMapScreen';
 import { GameScreen } from './screens/GameScreen';
@@ -100,6 +101,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen">
+      <AmbientBackground />
       {screen === 'home' && (
         <HomeScreen
           courses={courses}

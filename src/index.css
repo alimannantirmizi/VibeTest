@@ -5,7 +5,7 @@
   --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-night: #0b0e1c;
+  --color-night: #0a0c18;
   --color-night-soft: #131830;
   --color-quest-purple: #8b5cf6;
   --color-quest-cyan: #22d3ee;
@@ -20,31 +20,104 @@
   }
   body {
     @apply bg-[var(--color-night)] text-gray-100 font-sans antialiased min-h-screen;
+    /* Deep vertical wash so the fixed ambient orbs read against a graded sky. */
     background-image:
-      radial-gradient(60rem 40rem at 15% -10%, rgba(139, 92, 246, 0.14), transparent 60%),
-      radial-gradient(50rem 35rem at 110% 20%, rgba(34, 211, 238, 0.10), transparent 60%),
-      radial-gradient(40rem 40rem at 50% 120%, rgba(251, 191, 36, 0.06), transparent 60%);
+      radial-gradient(120% 80% at 50% -20%, rgba(139, 92, 246, 0.12), transparent 55%),
+      linear-gradient(180deg, #0b0e1e 0%, #090b16 55%, #070810 100%);
     background-attachment: fixed;
   }
   ::selection {
     @apply bg-violet-500/40;
   }
+  :focus-visible {
+    outline: 2px solid var(--color-quest-cyan);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+/* ─── Ambient atmosphere ──────────────────────────────────────────────── */
+@layer base {
+  .ambient {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  /* Faint star-dot grid overlay */
+  .ambient::after {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    background-image: radial-gradient(rgba(148, 163, 210, 0.16) 1px, transparent 1.4px);
+    background-size: 34px 34px;
+    mask-image: radial-gradient(80% 60% at 50% 30%, #000 30%, transparent 80%);
+    opacity: 0.5;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(90px);
+    opacity: 0.55;
+    will-change: transform;
+  }
+  .orb-1 {
+    width: 46vw;
+    height: 46vw;
+    left: -10vw;
+    top: -8vw;
+    background: radial-gradient(circle at 30% 30%, #7c3aed, transparent 70%);
+    animation: drift1 26s ease-in-out infinite;
+  }
+  .orb-2 {
+    width: 42vw;
+    height: 42vw;
+    right: -12vw;
+    top: 8vw;
+    background: radial-gradient(circle at 70% 30%, #06b6d4, transparent 70%);
+    animation: drift2 32s ease-in-out infinite;
+  }
+  .orb-3 {
+    width: 40vw;
+    height: 40vw;
+    left: 22vw;
+    bottom: -18vw;
+    background: radial-gradient(circle at 50% 50%, #f59e0b, transparent 72%);
+    opacity: 0.4;
+    animation: drift3 38s ease-in-out infinite;
+  }
+  @keyframes drift1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(6vw, 5vh) scale(1.12); }
+  }
+  @keyframes drift2 {
+    0%, 100% { transform: translate(0, 0) scale(1.05); }
+    50% { transform: translate(-7vw, 4vh) scale(0.92); }
+  }
+  @keyframes drift3 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-4vw, -6vh) scale(1.15); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .orb { animation: none !important; }
+  }
 }
 
 @layer components {
   .card {
-    @apply bg-white/[0.04] border border-white/10 rounded-2xl backdrop-blur-sm;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    @apply bg-white/[0.045] border border-white/10 rounded-2xl backdrop-blur-md relative;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
   }
 
   .card-hover {
-    @apply transition-all duration-200 hover:border-violet-400/40 hover:bg-white/[0.07] hover:-translate-y-0.5 cursor-pointer;
+    @apply transition-all duration-300 hover:border-violet-400/40 hover:bg-white/[0.075] hover:-translate-y-1 cursor-pointer;
   }
 
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-white
       bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400
-      transition-all duration-200 hover:shadow-[0_0_24px_rgba(139,92,246,0.45)]
+      transition-all duration-200 hover:shadow-[0_0_28px_rgba(139,92,246,0.55)]
       disabled:opacity-40 disabled:pointer-events-none cursor-pointer;
   }
 
@@ -81,11 +154,104 @@
   }
 
   .progress-fill {
-    @apply h-full rounded-full bg-gradient-to-r from-violet-500 via-fuchsia-400 to-amber-300 transition-all duration-700;
-    box-shadow: 0 0 12px rgba(217, 70, 239, 0.5);
+    @apply h-full rounded-full transition-all duration-700;
+    background: linear-gradient(
+      90deg,
+      var(--accent-from, #8b5cf6),
+      var(--accent-to, #fbbf24)
+    );
+    box-shadow: 0 0 14px var(--accent-glow, rgba(217, 70, 239, 0.5));
   }
 
   .glow-text {
-    text-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+    text-shadow: 0 0 28px rgba(139, 92, 246, 0.55);
+  }
+
+  /* ─── Quest cards (home screen) ────────────────────────────────────── */
+  .quest-card {
+    @apply relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-md cursor-pointer;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .quest-card:hover {
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--accent-from) 55%, transparent);
+    box-shadow:
+      0 20px 55px rgba(0, 0, 0, 0.5),
+      0 0 40px var(--accent-glow);
+  }
+  /* Gradient crown banner behind the emoji */
+  .quest-card-banner {
+    position: relative;
+    height: 92px;
+    background:
+      radial-gradient(120% 140% at 15% 0%, var(--accent-from), transparent 60%),
+      linear-gradient(120deg, var(--accent-from), var(--accent-to));
+    opacity: 0.92;
+  }
+  .quest-card-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1.4px);
+    background-size: 18px 18px;
+    mask-image: linear-gradient(180deg, #000, transparent);
+    opacity: 0.35;
+  }
+  /* Shine sweep on hover */
+  .quest-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+    transform: skewX(-18deg);
+    transition: left 0.6s ease;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .quest-card:hover::before {
+    left: 130%;
+  }
+  .quest-emoji {
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
+  }
+
+  /* ─── Journey trail (course map) ───────────────────────────────────── */
+  .trail {
+    position: relative;
+  }
+  .trail-line {
+    position: absolute;
+    left: 17px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--accent-from) 60%, transparent),
+      color-mix(in srgb, var(--accent-to) 60%, transparent)
+    );
+    opacity: 0.5;
+  }
+  .node {
+    @apply relative z-10 w-9 h-9 rounded-full border flex items-center justify-center shrink-0;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  .node-current {
+    background: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+    border-color: transparent;
+    color: #0a0c18;
+    box-shadow: 0 0 18px var(--accent-glow);
+    animation: pulse-node 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse-node {
+    0%, 100% { box-shadow: 0 0 14px var(--accent-glow); }
+    50% { box-shadow: 0 0 26px var(--accent-glow); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .node-current { animation: none; }
   }
 }

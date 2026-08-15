@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { Clock, Flame, Home, Map, RotateCcw, Target, Trophy, Zap } from 'lucide-react';
 import type { Course, CourseProgress } from '../types';
 import { formatPlayTime } from '../lib/progress';
+import { Confetti } from '../components/Confetti';
 
 interface Props {
   course: Course;
@@ -28,6 +29,7 @@ export function VictoryScreen({ course, progress, onHome, onMap, onReplay }: Pro
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-16 pb-24 text-center">
+      <Confetti />
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
